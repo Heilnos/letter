@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Fika — Surat Akhir Tahun 2026</title>
+  <meta name="description" content="Sebuah surat kecil dari Bryan untuk Fika di penghujung tahun 2026." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a2f2c'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23f7e7dc' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-style='italic' fill='%23fdf5ee'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       ACT I: Wax-Sealed Envelope Cover
+       ============================================================ -->
+  <section class="envelope-stage" id="envelopeStage" aria-label="Amplop surat untuk Fika">
+    <p class="stage-eyebrow">Penghujung Tahun · 2026 → 2027</p>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelopeEl">
+        <div class="envelope-back-tint"></div>
+
+        <div class="envelope-letter-peek" aria-hidden="true">
+          <div class="peek-ornament">· ✦ ·</div>
+          <p class="peek-line">Dear Fika,</p>
+          <span class="peek-sub">Teruntuk orang yang kehadirannya begitu ku syukuri</span>
+        </div>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom"></div>
+
+        <div class="envelope-flap">
+          <div class="envelope-flap-face"></div>
+        </div>
+
+        <div class="envelope-postmark" aria-hidden="true">
+          <div class="stamp-box">
+            JKT · 2026<br />31 DES
+          </div>
+        </div>
+
+        <div class="envelope-address" aria-hidden="true">
+          <span class="to-label">Untuk</span>
+          <span class="to-name">Fika</span>
+        </div>
+
+        <button
+          type="button"
+          class="wax-seal-btn"
+          id="waxSealBtn"
+          aria-label="Tekan segel lilin untuk membuka surat"
+        >
+          <span class="wax-monogram">B&amp;F</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage-hint">
+      <span>Tekan segel untuk membuka surat ini</span>
+      <button type="button" class="stage-skip-btn" id="skipEnvelopeBtn">Langsung baca</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Persistent Minimal Top Bar
+       ============================================================ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-title">Dear Fika</span>
+      <span class="topbar-step" id="topbarStep">01 / 07</span>
+    </div>
+    <nav class="topbar-actions" aria-label="Kontrol surat">
+      <button type="button" class="topbar-btn" id="soundToggle" aria-pressed="false">Suara · Mati</button>
+      <button type="button" class="topbar-btn" id="openGalleryTopBtn">Galeri</button>
+      <button type="button" class="topbar-btn" id="readAllBtn">Baca Semua</button>
+    </nav>
+    <div class="topbar-progress-track" aria-hidden="true">
+      <div class="topbar-progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Main Letter Content
+       ============================================================ -->
+  <main class="letter-shell" id="letterShell">
+    <header class="masthead">
+      <p class="masthead-kicker">Sebuah Surat Akhir Tahun</p>
+      <h1 class="masthead-title">Dear Fika</h1>
+      <p class="masthead-epigraph">Teruntuk orang yang kehadirannya begitu ku syukuri,</p>
+      <div class="masthead-meta">
+        <span>2026</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>Bryan untuk Fika</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>2027</span>
+      </div>
+    </header>
+
+    <!-- CHAPTER 01: Awal Cerita (LIDM) -->
+    <article class="chapter is-open" data-chapter="1" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 01</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Awal mula</span>
+      </div>
+
+      <h2 class="salutation">Dear Fika,</h2>
+
+      <div class="prose">
+        <p>Tidak terasa, kita sudah sampai di penghujung tahun 2026. Rasanya baru kemarin semuanya bermula, ketika kita masih menjadi dua orang yang dipertemukan oleh sebuah perjalanan bernama LIDM. Ada banyak hal yang ingin aku ceritakan kepadamu, tetapi entah harus mulai dari mana. Mungkin aku akan mulai dari bagaimana seseorang yang awalnya hanya kukenal sebagai mentee, kini menjadi seseorang yang begitu berarti dalam hidupku.</p>
+
+        <p class="lead-line">Fika,</p>
+
+        <p>Kalau mengingat awal pertemuan kita, terkadang aku masih merasa lucu sendiri. Semuanya bermula dari hal-hal sederhana. Membicarakan statistik, mengolah data, berdiskusi tentang berbagai persoalan, sampai akhirnya percakapan kita tidak lagi hanya tentang LIDM. Aku tidak pernah benar-benar membayangkan bahwa dari sebuah perjalanan seperti itu, aku justru akan menemukan seseorang yang ingin terus kutemani dalam perjalanan hidupku.</p>
+      </div>
+
+      <figure class="keepsake-box" data-photo-id="lidm">
+        <div class="keepsake-frame">
+          <img class="keepsake-img" src="assets/lidm.jpg" alt="Bryan dan Fika saat mengolah data LIDM" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 01 · LIDM</span>
+            <p class="veil-teaser">Ingat foto ini waktu masih sibuk berdiskusi soal data?</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Buka foto ini</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>Ngolah data LIDM</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="2">
+          <span>Lanjut ke empat tanggal</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Ada beberapa hari yang tidak akan mudah kulupakan.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 02: Empat Tanggal Penting -->
+    <article class="chapter" data-chapter="2" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 02</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Empat tanggal</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead-line">Ada beberapa tanggal yang sepertinya tidak akan mudah kulupakan.</p>
+      </div>
+
+      <div class="timeline-prompt">
+        <span>Ketuk setiap tanggal untuk membukanya</span>
+        <span class="timeline-count" id="timelineCount">0 / 4</span>
+      </div>
+
+      <div class="timeline-list">
+        <!-- 24 November 2026 -->
+        <section class="date-card" data-date="24nov">
+          <button type="button" class="date-trigger" aria-expanded="false" id="btn-24nov">
+            <span class="date-trigger-left">
+              <span class="date-stamp">24 November 2026.</span>
+              <span class="date-hint">Ketuk untuk membuka</span>
+            </span>
+            <span class="date-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="date-panel">
+            <div class="date-panel-inner">
+              <div class="date-panel-content">
+                <p>Hari ketika akhirnya aku memberanikan diri untuk mengungkapkan perasaanku. Setelah sekian lama memikirkan bagaimana harus menyampaikannya, aku akhirnya mengatakan bahwa orang yang mungkin selama ini kamu cari adalah aku. Hahaha, kalau diingat sekarang, rasanya masih ada sedikit malu. Namun, aku bersyukur karena hari itu aku memilih untuk berani, sebab mungkin jika tidak, kita tidak akan sampai pada cerita yang sedang kita jalani sekarang.</p>
+
+                <figure class="keepsake-box" data-photo-id="nov24">
+                  <div class="keepsake-frame">
+                    <img class="keepsake-img" src="assets/nov24.jpg" alt="Hari pertama kita official 24 November 2026" loading="eager" />
+                    <div class="keepsake-veil">
+                      <span class="veil-tag">Arsip 02 · 24.11.2026</span>
+                      <p class="veil-teaser">Hari pertama kita resmi memulai cerita ini.</p>
+                      <button type="button" class="reveal-photo-btn">
+                        <span class="btn-dot" aria-hidden="true"></span>
+                        <span>Lihat foto</span>
+                      </button>
+                    </div>
+                  </div>
+                  <figcaption class="keepsake-caption">
+                    <span>Hari pertama kita official · 24 November</span>
+                    <button type="button" class="caption-zoom">Perbesar</button>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 26 November 2026 -->
+        <section class="date-card" data-date="26nov">
+          <button type="button" class="date-trigger" aria-expanded="false" id="btn-26nov">
+            <span class="date-trigger-left">
+              <span class="date-stamp">26 November 2026.</span>
+              <span class="date-hint">Ketuk untuk membuka</span>
+            </span>
+            <span class="date-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="date-panel">
+            <div class="date-panel-inner">
+              <div class="date-panel-content">
+                <p>Hari ketika untuk pertama kalinya aku menggenggam tanganmu di dalam bus menuju GBK. Sederhana memang, tetapi aku masih mengingat bagaimana rasanya saat itu. Ada kebahagiaan kecil yang sulit dijelaskan. Rasanya menyenangkan bisa berada sedekat itu dengan seseorang yang ingin kukenal lebih jauh dan ingin terus ada di sisinya.</p>
+
+                <figure class="keepsake-box" data-photo-id="gbk26">
+                  <div class="keepsake-frame">
+                    <img class="keepsake-img" src="assets/gbk26.jpg" alt="Malam di GBK dengan city lights 26 November 2026" loading="eager" />
+                    <div class="keepsake-veil">
+                      <span class="veil-tag">Arsip 03 · 26.11.2026</span>
+                      <p class="veil-teaser">City lights dan malam pertama menuju GBK.</p>
+                      <button type="button" class="reveal-photo-btn">
+                        <span class="btn-dot" aria-hidden="true"></span>
+                        <span>Lihat foto</span>
+                      </button>
+                    </div>
+                  </div>
+                  <figcaption class="keepsake-caption">
+                    <span>GBK · 26 November</span>
+                    <button type="button" class="caption-zoom">Perbesar</button>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1 Desember 2026 -->
+        <section class="date-card" data-date="1des">
+          <button type="button" class="date-trigger" aria-expanded="false" id="btn-1des">
+            <span class="date-trigger-left">
+              <span class="date-stamp">1 Desember 2026.</span>
+              <span class="date-hint">Ketuk untuk membuka</span>
+            </span>
+            <span class="date-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="date-panel">
+            <div class="date-panel-inner">
+              <div class="date-panel-content">
+                <p>Hari ketika pertama kalinya aku mendengar panggilan sayang darimu. Mungkin terdengar sepele, tetapi entah mengapa kata sesederhana itu bisa membuatku sebahagia itu. Ternyata, ada hal-hal kecil yang mampu memberikan kesan begitu besar.</p>
+                <div class="whisper-quote">
+                  <span class="whisper-word">“Sayang.”</span>
+                  <span class="whisper-sub">1 Desember 2026 · tersimpan paling rapi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 22 Desember 2026 -->
+        <section class="date-card" data-date="22des">
+          <button type="button" class="date-trigger" aria-expanded="false" id="btn-22des">
+            <span class="date-trigger-left">
+              <span class="date-stamp">22 Desember 2026.</span>
+              <span class="date-hint">Ketuk untuk membuka</span>
+            </span>
+            <span class="date-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="date-panel">
+            <div class="date-panel-inner">
+              <div class="date-panel-content">
+                <p>Hari ketika akhirnya Bryan mencium Fika untuk pertama kalinya. Hahaha, bagian ini sepertinya tidak perlu dijelaskan terlalu panjang. Aku masih malu kalau mengingatnya, tetapi aku yakin suatu hari nanti kita akan menertawakan kenangan itu bersama.</p>
+                <button type="button" class="secret-note-btn" id="secretNoteBtn">PS: Ada foto bagian ini?</button>
+                <div class="secret-note-reveal" id="secretNoteReveal">
+                  Hahaha, yang ini sengaja nggak ada fotonya. Biar tetap jadi kenangan yang cuma kita berdua yang simpan.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="3">
+          <span>Buka bagian berikutnya</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Tentang hal-hal sederhana yang membuatku bahagia.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 03: Hal-Hal Sederhana -->
+    <article class="chapter" data-chapter="3" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 03</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Hal sederhana</span>
+      </div>
+
+      <div class="prose">
+        <p>Kalau dipikir-pikir, perjalanan kita memang cukup menarik. Dua orang yang awalnya sibuk berbagi pengetahuan, perlahan mulai berbagi cerita, perhatian, dan perasaan.</p>
+
+        <p>Aku suka menghabiskan waktu bersamamu. Entah itu menikmati senja, melihat city lights, belajar bersama, membicarakan hal-hal yang terkadang tidak penting, atau sekadar bertemu di tengah kesibukan masing-masing. Aku tidak selalu membutuhkan sesuatu yang istimewa untuk merasa bahagia bersamamu. Bahkan pertemuan singkat sekalipun terkadang sudah cukup untuk membuat hariku terasa lebih baik.</p>
+
+        <p>Aku juga suka bagaimana kita bisa menikmati hal-hal sederhana. Duduk bersama sambil melihat langit berubah warna, berjalan tanpa tujuan yang terlalu jelas, atau sekadar menghabiskan waktu untuk bercerita. Mungkin bagi orang lain itu bukan sesuatu yang luar biasa, tetapi bagiku, hal-hal seperti itulah yang membuat sebuah hubungan terasa berharga.</p>
+      </div>
+
+      <figure class="keepsake-box" data-photo-id="nov22">
+        <div class="keepsake-frame">
+          <img class="keepsake-img" src="assets/nov22.jpg" alt="Kenangan senja di tepi air pada 22 November 2026" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 04 · 22.11.2026</span>
+            <p class="veil-teaser">Di tepi air, ketika langit mulai berubah warna.</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Buka kenangan ini</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>22 November — duduk sambil melihat langit berubah warna</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="4">
+          <span>Ada satu hal lagi</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Sebuah terima kasih yang mungkin jarang kuucapkan.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 04: Sisi yang Tidak Selalu Kuat -->
+    <article class="chapter" data-chapter="4" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 04</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Terima kasih</span>
+      </div>
+
+      <div class="prose">
+        <p>Ada satu hal lagi yang ingin aku sampaikan kepadamu.</p>
+
+        <p class="highlight-line">Terima kasih karena selama ini sudah begitu memperhatikanku.</p>
+
+        <p>Kamu mungkin tidak selalu menyadarinya, tetapi aku benar-benar menghargai bagaimana kamu bisa memahami hal-hal kecil tentang diriku. Ketika aku tiba-tiba diam, ketika pikiranku sedang penuh, atau ketika ada sesuatu yang sebenarnya ingin kusampaikan tetapi sulit untuk kuungkapkan. Bahkan terkadang kamu bisa menyadari bahwa aku sedang tidak baik-baik saja sebelum aku sendiri menceritakannya.</p>
+
+        <p>Aku memang bukan seseorang yang selalu mudah menjelaskan perasaannya. Ada banyak hal yang terkadang kupendam sendiri. Selama ini aku terbiasa berusaha, menyelesaikan berbagai tanggung jawab, mengejar banyak hal, dan sebisa mungkin terlihat baik-baik saja di hadapan orang lain.</p>
+
+        <p>Namun, bersamamu, aku merasa tidak harus selalu seperti itu. Aku bisa bercerita, mengeluh, menunjukkan ketika aku sedang lelah, bahkan sesekali menjadi seseorang yang tidak sekuat biasanya.</p>
+
+        <p>Terima kasih karena tidak membuatku merasa harus selalu baik-baik saja. Aku senang mengetahui bahwa ada seseorang yang bersedia memperhatikan diriku, bukan hanya ketika aku sedang bahagia, tetapi juga ketika aku sedang tidak memiliki banyak hal untuk diceritakan.</p>
+      </div>
+
+      <figure class="keepsake-box" data-photo-id="sisi_lemah">
+        <div class="keepsake-frame ratio-16-9">
+          <img class="keepsake-img" src="assets/sisi_lemah.jpg" alt="Momen hangat bersama Fika yang selalu memahami" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 05 · Sisi Lain</span>
+            <p class="veil-teaser">Untuk dirimu yang melihat sisi lemah dari aku.</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Buka foto ini</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>Dirinya yang melihat sisi lemah dari aku</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="5">
+          <span>Lanjut membaca</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Tentang mimpi-mimpimu dan dirimu yang penuh potensi.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 05: Tumbuh Bersama (TIM, KPM & Potensi) -->
+    <article class="chapter" data-chapter="5" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 05</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Tumbuh bersama</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead-line">Fika,</p>
+
+        <p>Ada hal yang mungkin belum banyak kusampaikan kepadamu. Salah satu kebahagiaanku adalah ketika aku bisa membagikan pengalaman dan pengetahuan yang pernah kudapatkan selama perjalanan di TIM dan KPM untuk membantumu berkembang.</p>
+
+        <p>Sejak awal, aku melihat bahwa kamu memiliki banyak potensi. Aku melihat ambisimu, keinginanmu untuk belajar, dan bagaimana kamu berusaha memberikan yang terbaik dalam setiap kesempatan. Aku senang ketika kita bisa berdiskusi, bertukar pikiran, dan saling membantu menyelesaikan berbagai hal.</p>
+
+        <p>Rasanya menyenangkan ketika sesuatu yang dahulu kupelajari melalui banyak pengalaman akhirnya bisa bermanfaat untuk seseorang yang kusayangi.</p>
+
+        <p>Namun, aku ingin kamu tahu bahwa aku tidak ingin kamu berkembang hanya karena aku. Kamu punya perjalananmu sendiri, mimpi-mimpimu sendiri, dan banyak hal yang masih ingin kamu capai. Aku ingin melihatmu tumbuh menjadi seseorang yang semakin mengenal kemampuan dirinya, berani mengambil kesempatan, dan tidak mudah menyerah ketika menghadapi kesulitan.</p>
+
+        <p>Aku ingin suatu hari nanti melihatmu berhasil atas segala sesuatu yang selama ini kamu perjuangkan. Bahkan jika keberhasilan itu datang dari perjalanan yang sepenuhnya kamu bangun sendiri, aku akan tetap menjadi salah satu orang yang paling senang melihatnya.</p>
+
+        <p>Jangan pernah merasa harus mengecilkan mimpimu hanya karena keadaan. Teruslah belajar, teruslah mencoba, dan jangan takut untuk melangkah lebih jauh. Aku mungkin tidak selalu punya jawaban atas semua persoalanmu, tetapi selama aku mampu, aku ingin menjadi seseorang yang bisa kamu ajak berdiskusi dan tempat kamu berbagi cerita.</p>
+
+        <p class="highlight-line">Aku ingin kita tumbuh bersama, tanpa harus saling membatasi.</p>
+      </div>
+
+      <figure class="keepsake-box" data-photo-id="potensi">
+        <div class="keepsake-frame ratio-3-2">
+          <img class="keepsake-img" src="assets/potensi.jpg" alt="Fika meraih Mawapres III FMIPA 2027 bersama Bryan" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 06 · Kebanggaan</span>
+            <p class="veil-teaser">Salah satu bukti kecil dari betapa banyak potensi yang kamu punya.</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Buka foto ini</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>Dirimu yang banyak potensi · Mawapres III FMIPA 2027</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="6">
+          <span>Menuju senja &amp; 2027</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Kalender sebentar lagi berganti.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 06: Senja & Tahun Baru 2027 (Atmosphere Shifts to Dusk) -->
+    <article class="chapter" data-chapter="6" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 06</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">2026 → 2027</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead-line">Fika,</p>
+
+        <p>Kalau melihat kembali perjalanan hidupku, ada banyak hal yang sudah kulewati. Ada begitu banyak tempat yang pernah kudatangi, pengalaman yang kudapatkan, impian yang kukejar, dan kegagalan yang perlahan mengajarkanku untuk menjadi lebih baik.</p>
+
+        <p>Aku selalu senang melihat dunia, menikmati alam, memandang senja, dan memperhatikan cakrawala yang begitu luas. Namun, sejak mengenalmu, ada sesuatu yang terasa berbeda. Kini, ada seseorang yang ingin kuajak menikmati semua itu bersama.</p>
+
+        <p>Kehadiranmu membawa banyak kebahagiaan dalam hidupku. Kamu membuatku kembali menikmati hal-hal sederhana yang terkadang terlupakan karena terlalu sibuk memikirkan masa depan. Kamu juga mengajarkanku bahwa hidup bukan hanya tentang seberapa jauh kita bisa melangkah, tetapi juga tentang bagaimana kita menikmati perjalanan itu sendiri.</p>
+
+        <p>Aku tidak tahu apakah kamu menyadari sebesar apa arti kehadiranmu bagiku. Yang jelas, aku bersyukur bisa mengenalmu lebih jauh, bukan hanya sebagai seseorang yang pernah kutemui dalam sebuah kompetisi, tetapi sebagai seseorang yang kini menjadi bagian dari hari-hariku.</p>
+
+        <p>Terima kasih untuk semua waktu yang sudah kita habiskan bersama. Untuk setiap tawa, cerita, perhatian, dan hal-hal kecil yang mungkin tidak selalu kita sadari. Aku harap kamu juga menemukan kebahagiaan dalam setiap perjalanan yang kita lalui.</p>
+
+        <p>Dan sekarang, kita sudah berada di penghujung tahun. Tidak terasa, sebentar lagi kalender akan berganti dan kita akan memulai lembaran yang baru.</p>
+      </div>
+
+      <figure class="keepsake-box is-curtain" data-photo-id="senja">
+        <div class="keepsake-frame ratio-wide">
+          <img class="keepsake-img" src="assets/senja.jpg" alt="Senja oranye dan biru di tepi laut" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 07 · Senja</span>
+            <p class="veil-teaser">Senja yang kuingat akan dirimu di setiap aku melihatnya.</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Sibak langit senja</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>Senja yang kuingat akan dirinya di setiap aku melihat senja</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <h2 class="new-year-heading">Selamat Tahun Baru 2027, Fika, sayangku.</h2>
+
+      <div class="prose">
+        <p>Semoga tahun ini menjadi tahun yang baik untukmu. Semoga segala hal yang sedang kamu perjuangkan menemukan jalannya, semoga mimpi-mimpimu satu per satu menjadi kenyataan, dan semoga kamu selalu diberikan kesehatan serta kekuatan untuk melewati apa pun yang akan datang.</p>
+
+        <p>Aku berharap kamu bisa mendapatkan lebih banyak kesempatan, bertemu dengan banyak orang baik, dan menemukan hal-hal baru yang membuatmu semakin bahagia. Jangan terlalu keras kepada dirimu sendiri ketika sesuatu tidak berjalan sesuai rencana. Kamu tidak harus selalu menjadi yang terbaik dalam segala hal. Aku harap kamu juga bisa menikmati setiap proses yang sedang kamu jalani.</p>
+
+        <p>Untuk kita berdua, aku juga punya banyak harapan.</p>
+
+        <p>Aku ingin kita memiliki lebih banyak waktu bersama. Lebih banyak senja yang bisa kita nikmati, lebih banyak tempat yang bisa kita kunjungi, lebih banyak cerita yang bisa kita bagikan, dan tentu saja lebih banyak kenangan yang nantinya bisa kita ingat kembali.</p>
+
+        <p>Aku tahu perjalanan ke depan tidak selalu mudah. Kita punya kesibukan, tanggung jawab, mimpi, dan mungkin ada banyak hal yang belum kita ketahui tentang masa depan. Akan ada hari-hari ketika kita sama-sama lelah, ketika keadaan tidak berjalan sesuai harapan, atau ketika kita harus belajar memahami satu sama lain dengan lebih baik.</p>
+
+        <p>Namun, aku berharap kita tidak mudah menyerah hanya karena keadaan sedang tidak baik-baik saja. Aku ingin kita tetap mau berbicara, saling mendengarkan, dan belajar memperbaiki apa pun yang perlu diperbaiki.</p>
+
+        <p>Aku tidak berharap hubungan kita selalu sempurna. Aku hanya ingin kita terus berusaha menjadi lebih baik, bukan hanya sebagai pasangan, tetapi juga sebagai dua individu yang sedang bertumbuh.</p>
+
+        <p>Aku ingin mengenal lebih banyak sisi dirimu. Mengenal Fika yang penuh semangat, Fika yang sedang mengejar mimpi, Fika yang terkadang keras kepala, Fika yang suka bercerita, bahkan Fika yang sedang lelah dan membutuhkan waktu untuk dirinya sendiri.</p>
+
+        <p>Aku ingin tetap ada dalam berbagai versi dirimu, sebagaimana aku berharap kamu juga bisa menerima berbagai versi diriku.</p>
+
+        <p>Barangkali, selamanya memang bukan sesuatu yang bisa dijanjikan begitu saja. Kita tidak pernah benar-benar tahu bagaimana kehidupan akan berjalan. Namun, bukan berarti kita tidak boleh memiliki harapan untuk itu.</p>
+
+        <p>Aku ingin kita terus memilih satu sama lain, bukan hanya hari ini, tetapi juga pada hari-hari berikutnya. Aku ingin kita memperjuangkan hubungan ini dengan cara yang sederhana: saling menjaga, saling menghargai, dan tidak berhenti belajar memahami.</p>
+
+        <p>Kalau suatu hari nanti rambut kita mulai memutih dan langkah kita tidak lagi secepat sekarang, aku ingin kita masih bisa mengingat bagaimana semuanya bermula. Tentang seorang mentor dan mentee yang dahulu sibuk membicarakan statistik LIDM, tentang keberanian pada 24 November, genggaman tangan di bus menuju GBK, panggilan sayang pertama, sampai ciuman pertama yang membuatku malu setengah mati.</p>
+
+        <p>Mungkin saat itu kita akan tertawa mengingat betapa sederhananya awal cerita kita. Dan aku harap, ketika hari itu tiba, kita masih duduk berdampingan, bersyukur karena pernah memilih untuk memulai perjalanan ini bersama.</p>
+      </div>
+
+      <div class="chapter-next-wrap">
+        <button type="button" class="next-btn" data-open-chapter="7">
+          <span>Buka bagian terakhir</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+        <span class="next-btn-sub">Di hadapan luasnya cakrawala.</span>
+      </div>
+    </article>
+
+    <!-- CHAPTER 07: Beyond the Horizons (Finale) -->
+    <article class="chapter" data-chapter="7" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-num">Bagian 07</span>
+        <span class="chapter-line" aria-hidden="true"></span>
+        <span class="chapter-label">Cakrawala</span>
+      </div>
+
+      <div class="prose">
+        <p>Fika, terima kasih sudah hadir dalam kehidupanku. Aku tidak pernah tahu bahwa akhir tahun 2026 akan membawa seseorang yang begitu berarti seperti dirimu. Namun, jika ada satu hal yang ingin kusampaikan sebelum tahun ini benar-benar berakhir, itu adalah betapa bersyukurnya aku karena bisa mengenal dan menyayangimu.</p>
+
+        <p>Aku mungkin belum menjadi seseorang yang bisa memberikan segala hal yang kamu inginkan. Masih banyak kekurangan dalam diriku yang perlu diperbaiki. Namun, aku ingin terus berusaha menjadi seseorang yang bisa membuatmu merasa dicintai, dihargai, dan bahagia. Bukan hanya melalui kata-kata, tetapi juga melalui hal-hal yang kulakukan setiap harinya.</p>
+
+        <p>Dan kelak, jika aku kembali berdiri di hadapan luasnya cakrawala, menyaksikan matahari perlahan tenggelam di balik garis bumi, aku ingin kamu berada di sampingku. Menikmati pemandangan yang sama, berbagi cerita yang sama, dan menyadari bahwa masih banyak keindahan yang bisa kita temukan bersama.</p>
+      </div>
+
+      <figure class="keepsake-box is-curtain" data-photo-id="cakrawala">
+        <div class="keepsake-frame">
+          <img class="keepsake-img" src="assets/cakrawala.jpg" alt="Fika berdiri di bawah cakrawala" loading="eager" />
+          <div class="keepsake-veil">
+            <span class="veil-tag">Arsip 08 · Penutup</span>
+            <p class="veil-teaser">Di hadapan cakrawala yang terbentang sejauh mata memandang.</p>
+            <button type="button" class="reveal-photo-btn">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span>Buka foto terakhir</span>
+            </button>
+          </div>
+        </div>
+        <figcaption class="keepsake-caption">
+          <span>Dirinya yang indah dan manis di bawah cakrawala</span>
+          <button type="button" class="caption-zoom">Perbesar</button>
+        </figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>Di bumi yang luas ini, dalam cakrawala yang terbentang sejauh mata memandang, aku sangat senang karena semesta telah mempertemukan kita. Semoga aku masih diberi kesempatan untuk menikmati lebih banyak cakrawala bersamamu, melewati lebih banyak musim, dan menuliskan lebih banyak cerita tentang kita.</p>
+
+        <p class="lead-line">Bahagia selalu bersamaku, Fika. Mari kita usahakan perjalanan ini, sejauh dan selama yang kita mampu.</p>
+      </div>
+
+      <footer class="closing-block">
+        <p class="closing-declaration">I love you, always and beyond the horizons.</p>
+        <p class="closing-sign">Bryan</p>
+        <p class="closing-date">Jakarta · Penghujung 2026</p>
+
+        <div class="finale-actions">
+          <button type="button" class="finale-btn primary" id="hugBtn">Simpan momen ini</button>
+          <button type="button" class="finale-btn" id="openGalleryBtn">Lihat semua foto</button>
+          <button type="button" class="finale-btn" id="replayBtn">Lipat surat kembali</button>
+        </div>
+
+        <p class="hug-response" id="hugResponse" aria-live="polite">
+          Terima kasih sudah membaca sampai akhir, Fika. Selamat Tahun Baru 2027.
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <div class="pulse-overlay" id="pulseOverlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Archival Lightbox Modal
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Galeri kenangan">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup galeri">&times;</button>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-meta">
+      <div class="lightbox-counter" id="lightboxCounter">01 / 08</div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <div class="lightbox-nav">
+      <button type="button" class="lightbox-nav-btn" id="lightboxPrev">&larr; Sebelumnya</button>
+      <button type="button" class="lightbox-nav-btn" id="lightboxNext">Berikutnya &rarr;</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
